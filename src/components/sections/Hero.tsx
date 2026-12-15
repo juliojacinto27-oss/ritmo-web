@@ -67,15 +67,6 @@ export function Hero({ site }: { site: Site }) {
               <BoutiquePhone />
             </PhoneFrame>
           </div>
-          <div className="absolute top-[42%] left-[-0.5rem] hidden items-center gap-3 rounded-2xl border border-white/10 bg-noche/95 px-4 py-3 shadow-2xl backdrop-blur sm:flex lg:left-[-2.5rem]">
-            <span className="grid size-9 place-items-center rounded-full bg-wa text-tinta">
-              <Icon name="whatsapp" className="size-5" />
-            </span>
-            <span className="text-left">
-              <span className="block text-[13px] font-semibold text-white">Nuevo pedido</span>
-              <span className="block text-xs text-niebla">2 productos · por WhatsApp</span>
-            </span>
-          </div>
         </div>
       </div>
     </section>
