@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-tinta: #0a1330;
+  --color-pulso: #3d6bff;
+  --color-pulso-dark: #2f55e0;
+  --color-cian: #7fe3ff;
+  --color-noche: #16224a;
+  --color-nube: #f3f6fb;
+  --color-wa: #25d366;
+  --color-wa-dark: #1ebe5a;
+  /* Texto secundario con contraste AA */
+  --color-niebla: #b4bfdc; /* sobre tinta/noche */
+  --color-pizarra: #46506e; /* sobre nube/blanco */
+  --color-linea: #dfe5f1;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-eq: eq 1.6s ease-in-out infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes eq {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+@keyframes rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-tinta antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-pulso);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-cian); }
+  summary { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility container-rw {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition
+      duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+/* Botón de marca: Pulso oscuro para cumplir contraste AA con texto blanco */
+@utility btn-primary {
+  @apply btn bg-pulso-dark text-white shadow-[0_8px_24px_-8px_rgba(61,107,255,0.7)] hover:bg-[#2747c4];
+}
+
+/* WhatsApp: verde con texto tinta (blanco sobre verde no cumple contraste) */
+@utility btn-wa {
+  @apply btn bg-wa text-tinta shadow-[0_8px_24px_-10px_rgba(37,211,102,0.8)] hover:bg-wa-dark;
+}
+
+@utility btn-ghost-dark {
+  @apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/5;
+}
+
+@utility btn-ghost {
+  @apply btn border border-tinta/15 text-tinta hover:border-tinta/40 hover:bg-tinta/[0.03];
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 font-display text-xs font-semibold tracking-[0.18em] uppercase;
+}
+
+@utility eyebrow-dark {
+  @apply eyebrow text-cian;
+}
+
+@utility eyebrow-light {
+  @apply eyebrow text-pulso-dark;
+}
+
+@utility card {
+  @apply rounded-3xl border border-linea bg-white;
+}
+
+@utility card-dark {
+  @apply rounded-3xl border border-white/10 bg-noche;
+}
+
+@utility grid-bg {
+  background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 40%, transparent 100%);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Formularios del panel y del sitio */
+@utility field-label {
+  @apply mb-1.5 block text-sm font-medium text-tinta;
+}
+
+@utility field {
+  @apply block w-full rounded-xl border border-linea bg-white px-3.5 py-2.5 text-[15px] text-tinta
+      placeholder:text-pizarra/60 focus:border-pulso focus:ring-4 focus:ring-pulso/15 focus:outline-none;
+}
+
+@utility field-dark {
+  @apply block w-full rounded-xl border border-white/15 bg-tinta/60 px-4 py-3 text-[15px] text-white
+      placeholder:text-niebla/70 focus:border-cian focus:ring-4 focus:ring-cian/15 focus:outline-none;
+}
+
+/* Secciones largas bajo el pliegue: el navegador no las dibuja hasta que se acercan. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
