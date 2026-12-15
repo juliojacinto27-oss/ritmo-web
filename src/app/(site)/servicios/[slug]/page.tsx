@@ -12,6 +12,10 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { WaButton } from "@/components/site/WaButton";
 
+// Las páginas de cada caso/servicio se generan completas (sin streaming, para no
+// mover el diseño al cargar). Una dirección nueva se arma al momento de visitarla.
+export const instant = false;
+
 export async function generateStaticParams() {
   const site = await getPublishedSite();
   return site.services.map((s) => ({ slug: s.slug }));

@@ -118,13 +118,15 @@ En **Authentication**:
 
 ### 3.5 Copiar las llaves
 
-En **Project Settings → API** (o **API Keys**) copia:
+En **Project Settings → API Keys**, pestaña **Publishable and secret API keys** (recomendado; si no existe, usa la pestaña de llaves *Legacy* `anon` y `service_role`):
 
 | Dato en Supabase | Variable |
 | --- | --- |
-| Project URL | `NEXT_PUBLIC_SUPABASE_URL` |
-| `anon` / `publishable` key | `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
-| `service_role` / `secret` key | `SUPABASE_SERVICE_ROLE_KEY` (**secreta**) |
+| Project URL (**Project Settings → Data API**) | `NEXT_PUBLIC_SUPABASE_URL` |
+| Publishable key (`sb_publishable_…`) o `anon` | `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
+| Secret key (`sb_secret_…`) o `service_role` | `SUPABASE_SERVICE_ROLE_KEY` (**secreta**) |
+
+Las llaves nuevas (*publishable/secret*) se pueden crear y revocar una por una sin afectar a las demás; por eso son preferibles.
 
 > La llave `service_role` **nunca** debe llevar el prefijo `NEXT_PUBLIC_` ni compartirse. El código solo la usa en el servidor (archivos marcados con `server-only`).
 

@@ -12,6 +12,10 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Icon } from "@/components/site/Icon";
 import { PageHero } from "@/components/site/PageHero";
 
+// Las páginas de cada caso/servicio se generan completas (sin streaming, para no
+// mover el diseño al cargar). Una dirección nueva se arma al momento de visitarla.
+export const instant = false;
+
 export async function generateStaticParams() {
   const site = await getPublishedSite();
   return site.portfolio.map((p) => ({ slug: p.slug }));
