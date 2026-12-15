@@ -149,7 +149,7 @@ Estos datos son personales: úsalos solo para dar seguimiento a lo que te pidier
 
 Menú **Usuarios**.
 
-- **Invitar**: escribe el **Correo de la persona**, elige el **Rol** (Editor o Administrador) y toca **Enviar invitación**. Le llegará un correo para crear su contraseña.
+- **Invitar**: escribe el **Correo de la persona**, elige el **Rol** (Editor o Administrador) y toca **Enviar invitación**. Le llegará un correo para crear su contraseña. (Para que las invitaciones lleguen, primero hay que configurar el correo propio en Supabase; ver README, sección 3.3.)
 - **Cambiar rol**: usa el selector junto a su correo. *Sin acceso* le quita la entrada al panel sin borrar su cuenta.
 - **Eliminar**: borra la cuenta.
 

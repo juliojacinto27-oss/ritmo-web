@@ -103,10 +103,12 @@ En **Authentication**:
 2. **URL Configuration:**
    - **Site URL:** `https://[DOMINIO]` (mientras no tengas dominio, usa la dirección que te dé Vercel, por ejemplo `https://ritmo-web.vercel.app`).
    - **Redirect URLs:** agrega `https://[DOMINIO]/**` y la dirección exacta de tu proyecto en Vercel, por ejemplo `https://ritmo-web.vercel.app/**` (y `http://localhost:3000/**` si vas a probar en tu computadora). Evita comodines como `https://*.vercel.app/**`: permitirían redirigir a sitios de otras personas.
-3. **Emails → Templates:** cambia dos plantillas para que los enlaces funcionen con el panel y lleguen en español.
-   - **Invite user:** asunto `Te invitaron al panel de Ritmo Web` y pega el contenido de `supabase/templates/invite.html`.
-   - **Reset password:** asunto `Crea una nueva contraseña · Ritmo Web` y pega el contenido de `supabase/templates/recovery.html`.
-4. **Recomendado:** el correo integrado de Supabase solo envía unos cuantos correos por hora. Para no depender de ese límite, configura un SMTP propio en **Project Settings → Authentication → SMTP Settings** (por ejemplo, Resend o Brevo tienen plan gratuito).
+3. **Correo (SMTP propio) y plantillas en español.** El correo integrado de Supabase solo entrega a los correos del equipo del proyecto, envía pocos correos por hora y no deja editar las plantillas. Sin SMTP propio puedes entrar al panel y recuperar **tu** contraseña (el correo llega en inglés), pero **no puedes invitar a otras personas**. Para invitar Editores:
+   1. Crea una cuenta gratuita en un servicio de correo (por ejemplo Resend o Brevo) y verifica tu dominio con él.
+   2. En Supabase: **Authentication → Emails → SMTP Settings** (o **Set up SMTP**) y captura los datos que te da ese servicio.
+   3. En **Authentication → Emails → Templates**:
+      - **Invite user:** asunto `Te invitaron al panel de Ritmo Web` y pega el contenido de `supabase/templates/invite.html`.
+      - **Reset password:** asunto `Crea una nueva contraseña · Ritmo Web` y pega el contenido de `supabase/templates/recovery.html`.
 
 ### 3.4 Crear tu usuario administrador
 
@@ -256,7 +258,7 @@ Lighthouse móvil sobre la versión de producción (en local):
 | Cambié algo y no se ve en el sitio | Presiona **Publicar** en el panel. |
 | Entré y dice que no tengo permiso | Tu usuario no tiene rol. Un administrador debe asignarlo en **Panel → Usuarios**. |
 | El enlace del correo no funciona | Revisa **Site URL**, **Redirect URLs** y que pegaste las plantillas de correo (sección 3.3). |
-| No llegan los correos | Revisa spam. El correo gratuito de Supabase tiene un límite por hora: configura SMTP propio. |
+| No llegan los correos | Revisa spam. Sin SMTP propio, Supabase solo envía a los correos del equipo del proyecto y pocos por hora: configura SMTP (sección 3.3). |
 | Las imágenes no aparecen después de cambiar de proyecto de Supabase | `NEXT_PUBLIC_SUPABASE_URL` se usa al compilar; vuelve a publicar en Vercel. |
 | Quiero volver a una versión anterior | Las últimas 30 publicaciones quedan en la tabla `site_snapshots`. Un desarrollador puede restaurar una copiando su columna `data` en una fila nueva. |
 
