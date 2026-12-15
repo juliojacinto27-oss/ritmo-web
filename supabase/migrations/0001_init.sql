@@ -368,6 +368,29 @@ alter table public.portfolio_images  enable row level security;
 alter table public.leads             enable row level security;
 alter table public.site_snapshots    enable row level security;
 
+-- Permisos de acceso a las tablas. Se dan aquí de forma explícita para no
+-- depender de la opción "Grant API access to new tables automatically" del
+-- proyecto. Lo que cada quien puede ver o cambiar lo deciden las políticas RLS.
+revoke all on all tables in schema public from anon, authenticated;
+
+-- Público: solo la versión publicada del sitio.
+grant select on public.site_snapshots to anon, authenticated;
+
+-- Personas del panel (filtradas por rol con RLS).
+grant select, insert, update, delete on
+  public.site_settings, public.site_content, public.faqs, public.promo_banner,
+  public.services, public.packages, public.addons, public.testimonials,
+  public.portfolio_items, public.portfolio_images
+  to authenticated;
+grant select, update, delete on public.profiles, public.leads to authenticated;
+
+-- Servidor (llave service_role): acceso completo.
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
+grant execute on function public.current_app_role(), public.is_staff(), public.is_admin()
+  to authenticated, service_role;
+
 -- Perfiles: cada quien ve el suyo; el Administrador ve y cambia todos.
 drop policy if exists profiles_select on public.profiles;
 create policy profiles_select on public.profiles for select to authenticated
